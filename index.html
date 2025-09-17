@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>배달의명수앱 설치 페이지</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: #f0f2f5; display:flex; justify-content:center; align-items:center; min-height:100vh; padding:20px; }
+  .container { background:#fff; padding:30px 20px; border-radius:15px; max-width:400px; width:100%; text-align:center; box-shadow: 0 10px 25px rgba(0,0,0,0.1);}
+  .logo { width:100px; margin-bottom:20px; }
+  h1 { font-size:1.8em; margin-bottom:10px; color:#333; }
+  p.intro { font-size:1em; color:#555; margin-bottom:25px; line-height:1.4; }
+  .button { display:block; padding:15px 20px; margin:10px auto; font-size:1.1em; color:#fff; border-radius:10px; text-decoration:none; transition:0.2s; width:80%; max-width:300px;}
+  .android { background:#3ddc84; }
+  .android:hover { background:#36c174; }
+  .ios { background:#007aff; }
+  .ios:hover { background:#0064d6; }
+  @media(max-width:400px){ .button { width:90%; } }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 로고 -->
+  <img class="logo" src="images/logo.png" alt="배달의명수앱 로고">
+
+  <!-- 제목 -->
+  <h1>배달의명수앱</h1>
+
+  <!-- 소개 -->
+  <p class="intro">
+    안드로이드와 아이폰에서 간편하게 다운로드 가능한 앱입니다.<br>
+    앱 설치 후 편리하게 이용해 보세요!
+  </p>
+
+  <!-- PC용 다운로드 버튼 -->
+  <div id="pcContent" class="hidden">
+    <p class="intro">모바일에서 아래 버튼을 클릭하여 설치하세요!</p>
+    <a class="button android" href="https://play.google.com/store/apps/details?id=co.kr.uaram.userdeliver_" target="_blank">Android 다운로드</a>
+    <a class="button ios" href="https://apps.apple.com/kr/app/%EB%B0%B0%EB%8B%AC%EC%9D%98%EB%AA%85%EC%88%98/id1493177062" target="_blank">iOS 다운로드</a>
+  </div>
+
+</div>
+
+<!-- OS 감지 후 모바일 리디렉션 -->
+<script>
+  var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+  if (/android/i.test(userAgent)) {
+      window.location.href = "https://play.google.com/store/apps/details?id=co.kr.uaram.userdeliver_";
+  } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+      window.location.href = "https://apps.apple.com/kr/app/%EB%B0%B0%EB%8B%AC%EC%9D%98%EB%AA%85%EC%88%98/id1493177062";
+  } else {
+      document.getElementById('pcContent').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
